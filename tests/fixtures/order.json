@@ -1,0 +1,24 @@
+{
+  "order_id": "9f1c2d7e-4a8b-4c3e-9d21-6b7a0e5f1a42",
+  "created_at": "2026-12-06T14:32:10Z",
+  "status": "paid",
+  "total": 1849.50,
+  "customer": {
+    "id": 48213,
+    "email": "meera@example.com",
+    "phone": null
+  },
+  "items": [
+    {
+      "sku": "KB-104",
+      "qty": 2,
+      "price": 649.75,
+      "discount": 50
+    },
+    {
+      "sku": "MS-220",
+      "qty": 1,
+      "price": 550.00
+    }
+  ]
+}
