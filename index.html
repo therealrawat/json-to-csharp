@@ -5,19 +5,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>JSON to C# Converter: Generate Classes and Records Online</title>
-  <meta name="description"
-    content="Paste JSON and get C# classes or records instantly. Supports System.Text.Json and Newtonsoft, nullable types, Guid and DateTime detection. Runs in your browser, nothing is uploaded." />
-  <meta name="keywords"
-    content="json to c#, json to csharp, json to c# class, json to c# record, c# class generator, system.text.json, newtonsoft, dotnet" />
-  <meta name="robots" content="index, follow" />
+  <title>JSON to C# Converter — Generate Classes and Records</title>
+  <meta
+    name="description"
+    content="Paste JSON and get C# classes or records in your browser. Supports System.Text.Json, Newtonsoft, nullability, Guid, and DateTime with zero uploads."
+  />
+  <meta
+    name="robots"
+    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  />
   <meta name="author" content="Priyanshu Rawat" />
   <link rel="canonical" href="https://json-to-csharp.netlify.app/" />
 
   <!-- Browser UI -->
   <meta name="theme-color" content="#1d4ed8" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -27,39 +30,55 @@
 
   <!-- Open Graph (Facebook, LinkedIn, WhatsApp, Slack) -->
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:site_name" content="JSON to C#" />
-  <meta property="og:title" content="JSON to C# Converter: Generate Classes and Records Online" />
-  <meta property="og:description"
-    content="Paste JSON, get C# classes or records. Runs entirely in your browser: no login, no storage, nothing uploaded." />
+  <meta property="og:title" content="JSON to C# Converter — Generate Classes and Records" />
+  <meta
+    property="og:description"
+    content="Paste JSON and get C# classes or records in your browser. Supports System.Text.Json, Newtonsoft, nullability, Guid, and DateTime with zero uploads."
+  />
   <meta property="og:url" content="https://json-to-csharp.netlify.app/" />
   <meta property="og:image" content="https://json-to-csharp.netlify.app/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="JSON to C# converter showing JSON input beside generated C# records" />
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="JSON to C# Converter: Generate Classes and Records Online" />
-  <meta name="twitter:description"
-    content="Paste JSON, get C# classes or records. Runs entirely in your browser: no login, no storage, nothing uploaded." />
+  <meta name="twitter:title" content="JSON to C# Converter — Generate Classes and Records" />
+  <meta
+    name="twitter:description"
+    content="Paste JSON and get C# classes or records in your browser. Supports System.Text.Json, Newtonsoft, nullability, Guid, and DateTime with zero uploads."
+  />
   <meta name="twitter:image" content="https://json-to-csharp.netlify.app/og-image.png" />
+  <meta name="twitter:image:alt" content="JSON to C# converter showing JSON input beside generated C# records" />
 
   <!-- Structured data -->
   <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "JSON to C#",
-        "url": "https://json-to-csharp.netlify.app/",
-        "description": "Convert JSON to C# classes or records in your browser. Supports System.Text.Json and Newtonsoft, nullable reference types, and Guid and DateTime detection.",
-        "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Any",
-        "browserRequirements": "Requires JavaScript",
-        "isAccessibleForFree": true,
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "author": { "@type": "Person", "name": "Priyanshu Rawat" }
-      }
-    </script>
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "JSON to C#",
+      "url": "https://json-to-csharp.netlify.app/",
+      "description": "Convert JSON to C# classes or records in your browser. Supports System.Text.Json and Newtonsoft, nullable reference types, and Guid and DateTime detection.",
+      "inLanguage": "en",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "screenshot": "https://json-to-csharp.netlify.app/og-image.png",
+      "featureList": [
+        "Generate C# classes and records with init-only properties",
+        "System.Text.Json and Newtonsoft.Json attribute support",
+        "Nullable reference types and required modifier support",
+        "Automatic Guid, DateTime, DateTimeOffset, decimal, and long type inference",
+        "Client-side execution with zero uploads or storage"
+      ],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@type": "Person", "name": "Priyanshu Rawat" }
+    }
+  </script>
 </head>
 
 <body>
@@ -67,8 +86,9 @@
   <noscript>
     <h1>JSON to C# Converter</h1>
     <p>
-      Paste JSON and get C# classes or records. This tool runs entirely in your browser,
-      so your data is never uploaded. Please enable JavaScript to use it.
+      Paste JSON and get C# classes or records. Supports System.Text.Json and Newtonsoft.Json,
+      nullable reference types, required members, and Guid, DateTime, and decimal inference.
+      This tool runs entirely in your browser, so your data is never uploaded. Please enable JavaScript to use it.
     </p>
   </noscript>
   <script type="module" src="/src/main.tsx"></script>
