@@ -122,20 +122,21 @@ Nullability output:
 - Download .cs uses a Blob and an object URL created in the click handler.
 - Footer copy must be accurate: output targets .NET 6 and later, and `required` needs .NET 7 or later.
 
-## Design tokens (from the mockup)
+## Design tokens
 
 | Token | Value |
 |---|---|
-| Page background | `#F4F4F8` |
-| Ink | `#15151C` |
-| Muted text | `#5C5F6E` |
-| Border | `#DCDDE6` |
-| Accent | `#6C4FF0` (white text on it) |
-| Code background / pane header | `#14141C` / `#1C1C27` |
-| Syntax: keyword, type, string, number, null | `#C6A4FF`, `#6FD8D0`, `#9BE3AE`, `#F2B880`, `#F28FB4` |
-| JSON key | `#8FB8FF` |
+| Page background | `#f5f7fa` |
+| Ink | `#111827` |
+| Secondary text | `#4b5565` |
+| Muted text | `#5b6475` |
+| Border | `rgba(17, 24, 39, 0.09)` |
+| Accent | `#1d4ed8` (white text on it) |
+| Code background / pane header | `#0d1117` / `#131820` |
+| Syntax: keyword, type, string, number, null | `#93c5fd`, `#5eead4`, `#86efac`, `#fdba74`, `#fda4af` |
+| JSON key | `#7dd3fc` |
 
-Fonts: Inter (body), Space Grotesk (headings), JetBrains Mono (code). Code panes are dark on a light page. Do not add emoji or decorative gradients.
+Fonts: IBM Plex Sans (UI and headings), JetBrains Mono (code and type badges). Code panes are dark on a light page. Do not add emoji or decorative gradients.
 
 ## Accessibility and responsive
 

@@ -158,7 +158,7 @@ export function JsonPane({
 
             {value.length === 0 && (
               <div className="json-empty-overlay">
-                <span>Paste JSON here or load the sample order payload.</span>
+                <span>Paste JSON or load the sample order</span>
                 <button
                   type="button"
                   className="pane-btn pane-btn-primary"

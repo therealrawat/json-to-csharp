@@ -91,7 +91,7 @@ function collectDecisions(
         nullableReferenceTypes
       ),
       keyName: guidProp.prop.jsonKey,
-      description: 'matches the UUID format, so it is a Guid instead of a string.',
+      description: 'matches UUID format, inferred as Guid',
     });
   }
 
@@ -114,8 +114,8 @@ function collectDecisions(
       keyName: dateProp.prop.jsonKey,
       description:
         typeName === 'DateTimeOffset'
-          ? 'is an ISO 8601 timestamp with a non-zero offset.'
-          : 'is an ISO 8601 timestamp.',
+          ? 'ISO 8601 timestamp with non-zero offset'
+          : 'ISO 8601 timestamp',
     });
   }
 
@@ -135,7 +135,7 @@ function collectDecisions(
         nullableReferenceTypes
       ),
       keyName: pickedDecimal.prop.jsonKey,
-      description: 'has fractional or wide numeric values, so it is decimal and not double.',
+      description: 'fractional or wide numeric value, inferred as decimal',
     });
   }
 
@@ -155,7 +155,7 @@ function collectDecisions(
         nullableReferenceTypes
       ),
       keyName: missingProp.prop.jsonKey,
-      description: `is missing from ${missingCount} of ${missingProp.prop.sampleCount} items, so it is nullable.`,
+      description: `absent in ${missingCount} of ${missingProp.prop.sampleCount} items, marked nullable`,
     });
   }
 
@@ -170,8 +170,7 @@ function collectDecisions(
         nullableReferenceTypes
       ),
       keyName: nullProp.prop.jsonKey,
-      description:
-        'is null in your sample. It is marked nullable and assumed to be a string.',
+      description: 'null across sample, assumed string',
     });
   }
 
@@ -197,8 +196,8 @@ function collectDecisions(
         keyName: objArrayProp.prop.jsonKey,
         description:
           count > 1
-            ? `is an array of objects. All ${count} elements were merged into a single ${elemClass} class.`
-            : `is an array of objects mapped to a ${elemClass} class.`,
+            ? `${count} elements merged into ${elemClass}`
+            : `array of objects mapped to ${elemClass}`,
       });
     }
   }
@@ -216,8 +215,7 @@ function collectDecisions(
         id: `objarr-${fallbackArray.shapeId}-${fallbackArray.prop.jsonKey}`,
         badge: 'List<object>',
         keyName: fallbackArray.prop.jsonKey,
-        description:
-          'is an empty or mixed-type array, so its element type falls back to object.',
+        description: 'empty or mixed-type array, falls back to object',
       });
     }
   }
@@ -237,7 +235,7 @@ function collectDecisions(
           nullableReferenceTypes
         ),
         keyName: longProp.prop.jsonKey,
-        description: 'exceeds 32-bit integer range, so it uses long.',
+        description: 'exceeds 32-bit int range, inferred as long',
       });
     }
   }
@@ -283,30 +281,33 @@ export function InferencePanel({
   return (
     <section
       className="inference-section"
-      aria-label="What the generator decided"
+      aria-label="Type inference"
     >
-      <div className="inference-header">
-        <h2 className="inference-title">What the generator decided</h2>
-        <span className="inference-stats">
-          {stats.classes} {stats.classes === 1 ? 'class' : 'classes'} ·{' '}
-          {stats.properties}{' '}
-          {stats.properties === 1 ? 'property' : 'properties'} ·{' '}
-          {stats.nullable} nullable
-        </span>
-      </div>
-
-      {decisions.length > 0 && (
-        <div className="inference-grid">
-          {decisions.map((card) => (
-            <article key={card.id} className="decision-card">
-              <span className="decision-badge">{card.badge}</span>
-              <p className="decision-text">
-                <strong>{card.keyName}</strong> {card.description}
-              </p>
-            </article>
-          ))}
+      <div className="inference-card">
+        <div className="inference-header">
+          <h2 className="inference-title">Type inference</h2>
+          <span className="inference-stats">
+            {stats.classes} {stats.classes === 1 ? 'class' : 'classes'} ·{' '}
+            {stats.properties}{' '}
+            {stats.properties === 1 ? 'property' : 'properties'} ·{' '}
+            {stats.nullable} nullable
+          </span>
         </div>
-      )}
+
+        {decisions.length > 0 && (
+          <div className="inference-grid">
+            {decisions.map((card) => (
+              <div key={card.id} className="decision-row">
+                <span className="type-keycap">{card.badge}</span>
+                <p className="decision-text">
+                  <code className="decision-key">{card.keyName}</code>{' '}
+                  <span>{card.description}</span>
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     </section>
   );
 }

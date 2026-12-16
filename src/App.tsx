@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CsharpPane } from './components/CsharpPane';
 import { Header } from './components/Header';
+import { CheckIcon, CopyIcon } from './components/Icons';
 import { InferencePanel } from './components/InferencePanel';
 import { JsonPane } from './components/JsonPane';
 import { MobileTabs, type MobileTab } from './components/MobileTabs';
@@ -249,10 +250,9 @@ export function App() {
 
       <main className="app-main">
         <section className="hero">
-          <h1 className="hero-title">Paste JSON. Get C# models.</h1>
+          <h1 className="hero-title">JSON to C# models</h1>
           <p className="hero-subtitle">
-            Nested classes, nullable fields, and Guid and DateTime detection,
-            generated as you type.
+            Infers nested classes, nullability, Guid, and DateTime as you type
           </p>
         </section>
 
@@ -348,10 +348,9 @@ export function App() {
       </main>
 
       <footer className="app-footer">
-        <span>No account, no storage. Close the tab and your JSON is gone.</span>
+        <span>Everything stays in this tab</span>
         <span>
-          Output targets .NET 6 and later. <code>required</code> needs .NET 7
-          or later.
+          Targets .NET 6+; <code>required</code> needs .NET 7+
         </span>
       </footer>
 
@@ -362,20 +361,7 @@ export function App() {
           onClick={handleCopy}
           disabled={csharpCode.length === 0}
         >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-          </svg>
+          {copied ? <CheckIcon /> : <CopyIcon />}
           <span>{copied ? 'Copied' : 'Copy C#'}</span>
         </button>
       </div>
